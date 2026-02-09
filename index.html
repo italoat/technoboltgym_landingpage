@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechnoBolt Gym | A Elite da IA Fitness</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #000000;
+            --card-bg: #1A1A1A;
+            --card-glass: rgba(30, 30, 30, 0.6);
+            --primary: #3B82F6; /* Azul App */
+            --primary-dark: #1E3A8A;
+            --accent-purple: #A855F7; /* Roxo Vision */
+            --accent-green: #22C55E; /* Verde Dieta */
+            --accent-orange: #F97316; /* Laranja Run */
+            --text-main: #FFFFFF;
+            --text-sec: #9CA3AF;
+            --gradient-main: linear-gradient(135deg, #0072FF 0%, #00C6FF 100%);
+            --gradient-text: linear-gradient(90deg, #3B82F6, #A855F7);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        /* --- UTILITÁRIOS --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .glass {
+            background: var(--card-glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--gradient-main);
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 114, 255, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 114, 255, 0.6);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: white;
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+        }
+
+        /* --- NAVBAR --- */
+        nav {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            padding: 20px 0;
+            transition: 0.3s;
+        }
+
+        nav.scrolled {
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            color: #FFD700; /* Bolt yellow */
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--text-sec);
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Efeito de fundo (Glow) */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -20%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(59,130,246,0.2) 0%, rgba(0,0,0,0) 70%);
+            z-index: -1;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .gradient-text {
+            background: var(--gradient-text);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-text p {
+            color: var(--text-sec);
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+            max-width: 500px;
+        }
+
+        .hero-image {
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+
+        .phone-mockup {
+            width: 300px;
+            height: 600px;
+            background: #000;
+            border-radius: 40px;
+            border: 8px solid #333;
+            box-shadow: 0 0 50px rgba(59, 130, 246, 0.3);
+            position: relative;
+            overflow: hidden;
+            animation: float 6s ease-in-out infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Simulação da tela do app */
+        .screen-content {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, #111 0%, #000 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 40px;
+        }
+
+        .mockup-header {
+            width: 90%;
+            height: 100px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .mockup-card {
+            width: 90%;
+            height: 160px;
+            background: linear-gradient(135deg, rgba(59,130,246,0.1), rgba(168,85,247,0.1));
+            border: 1px solid rgba(59,130,246,0.3);
+            border-radius: 20px;
+            margin-bottom: 15px;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* --- FEATURES SECTION --- */
+        .features {
+            padding: 100px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .section-header span {
+            color: var(--primary);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+        }
+
+        .grid-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            padding: 30px;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .icon-ai { background: rgba(59, 130, 246, 0.2); color: var(--primary); }
+        .icon-vision { background: rgba(168, 85, 247, 0.2); color: var(--accent-purple); }
+        .icon-run { background: rgba(249, 115, 22, 0.2); color: var(--accent-orange); }
+        .icon-social { background: rgba(34, 197, 94, 0.2); color: var(--accent-green); }
+        .icon-zumba { background: rgba(236, 72, 153, 0.2); color: #ec4899; }
+
+        .feature-card h3 {
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        .feature-card p {
+            color: var(--text-sec);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* --- VISION AI HIGHLIGHT --- */
+        .vision-section {
+            padding: 80px 0;
+            background: linear-gradient(180deg, #000 0%, #0D0D0D 50%, #000 100%);
+        }
+
+        .vision-container {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .vision-text {
+            flex: 1;
+        }
+
+        .vision-visual {
+            flex: 1;
+            height: 400px;
+            background: #111;
+            border-radius: 20px;
+            border: 1px solid var(--accent-purple);
+            box-shadow: 0 0 30px rgba(168, 85, 247, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .skeleton-body {
+            font-size: 150px;
+            color: rgba(255,255,255,0.1);
+        }
+
+        .skeleton-dots {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: var(--accent-purple);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--accent-purple);
+        }
+
+        /* --- SOCIAL PROOF --- */
+        .social-proof {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .stat-grid {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin-top: 40px;
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .stat-item p {
+            color: var(--text-sec);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding: 50px 0;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .footer-links h4 {
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: var(--text-sec);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .hero-content, .vision-container {
+                grid-template-columns: 1fr;
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-image, .vision-visual {
+                order: -1;
+                margin-bottom: 30px;
+            }
+
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .stat-grid {
+                flex-direction: column;
+                gap: 30px;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                gap: 40px;
+            }
+            
+            .nav-links {
+                display: none; /* Simplificação para mobile */
+            }
+        }
+
+        /* Animação de Scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <div class="container nav-content">
+            <div class="logo">
+                <i class="fas fa-bolt"></i> TechnoBolt
+            </div>
+            <div class="nav-links">
+                <a href="#features">Funcionalidades</a>
+                <a href="#vision">Vision AI</a>
+                <a href="#social">Comunidade</a>
+                <a href="#download" class="btn btn-primary" style="padding: 8px 20px; font-size: 0.9rem;">Baixar App</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <div class="hero-text">
+                <div class="reveal active">
+                    <h1>A Elite da IA<br><span class="gradient-text">Aplicada ao Corpo</span></h1>
+                    <p>Esqueça fichas genéricas. Tenha treinos, dietas e correções de movimento em tempo real gerados por Inteligência Artificial Generativa. Bem-vindo ao futuro do fitness.</p>
+                    <div style="display: flex; gap: 15px; flex-wrap: wrap; justify-content: center;">
+                        <a href="#" class="btn btn-primary"><i class="fab fa-google-play" style="margin-right: 8px;"></i> Google Play</a>
+                        <a href="#" class="btn btn-outline"><i class="fab fa-apple" style="margin-right: 8px;"></i> App Store</a>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image reveal active">
+                <div class="phone-mockup">
+                    <div class="screen-content">
+                        <div style="color:white; font-size: 14px; margin-bottom: 20px; font-weight: bold;">TechnoBolt AI</div>
+                        <div class="mockup-header"></div>
+                        <div class="mockup-card"></div>
+                        <div class="mockup-card" style="height: 100px; background: rgba(255,255,255,0.05); border:none;"></div>
+                        <div style="position: absolute; bottom: 30px; width: 60px; height: 60px; background: var(--gradient-main); border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 20px var(--primary);">
+                            <i class="fas fa-wand-magic-sparkles" style="color: white;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header reveal">
+                <span>Tecnologia de Ponta</span>
+                <h2>Tudo o que você precisa</h2>
+                <p style="color: var(--text-sec);">Um ecossistema completo para sua evolução.</p>
+            </div>
+
+            <div class="grid-features">
+                <div class="glass feature-card reveal">
+                    <div class="feature-icon icon-ai">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>IA Generativa Gemini</h3>
+                    <p>Converse com nosso Chatbot e receba protocolos de treino e dieta 100% personalizados baseados no seu perfil biométrico.</p>
+                </div>
+
+                <div class="glass feature-card reveal">
+                    <div class="feature-icon icon-vision">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3>Vision AI</h3>
+                    <p>Aponte a câmera e deixe a IA analisar sua postura, contar repetições e validar se você está realmente na academia.</p>
+                </div>
+
+                <div class="glass feature-card reveal">
+                    <div class="feature-icon icon-social">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h3>Conquista & Ranking</h3>
+                    <p>Valide check-ins diários com fotos analisadas por IA, suba no ranking global e compita com a elite.</p>
+                </div>
+
+                <div class="glass feature-card reveal">
+                    <div class="feature-icon icon-run">
+                        <i class="fas fa-person-running"></i>
+                    </div>
+                    <h3>Modo Run</h3>
+                    <p>Monitoramento preciso de passos e corridas com integração de GPS e permissões nativas de atividade física.</p>
+                </div>
+
+                <div class="glass feature-card reveal">
+                    <div class="feature-icon icon-zumba">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <h3>Aulas de Zumba</h3>
+                    <p>Dance e queime calorias com vídeos interativos onde a IA pontua seus movimentos em tempo real.</p>
+                </div>
+
+                 <div class="glass feature-card reveal">
+                    <div class="feature-icon icon-social" style="background: rgba(255,255,255,0.1); color: white;">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Comunidade VIP</h3>
+                    <p>Compartilhe suas conquistas no feed social, comente e interaja com outros atletas focados.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="vision" class="vision-section">
+        <div class="container vision-container">
+            <div class="vision-visual reveal">
+                <i class="fas fa-user skeleton-body"></i>
+                <div class="skeleton-dots" style="top: 30%; left: 50%;"></div>
+                <div class="skeleton-dots" style="top: 40%; left: 40%;"></div>
+                <div class="skeleton-dots" style="top: 40%; left: 60%;"></div>
+                <div class="skeleton-dots" style="top: 60%; left: 45%;"></div>
+                <div class="skeleton-dots" style="top: 60%; left: 55%;"></div>
+            </div>
+            <div class="vision-text reveal">
+                <span style="color: var(--accent-purple); font-weight: bold;">VISION AI TECHNOLOGY</span>
+                <h2 style="font-size: 2.5rem; margin: 15px 0;">O seu Personal Trainer Digital</h2>
+                <p style="color: var(--text-sec); font-size: 1.1rem; margin-bottom: 20px;">
+                    Utilizamos a tecnologia Google ML Kit para mapear 33 pontos do seu corpo em tempo real. O TechnoBolt entende se sua coluna está reta no agachamento ou se você está seguindo o ritmo da aula de Zumba.
+                </p>
+                <ul style="list-style: none; color: var(--text-sec); space-y: 10px;">
+                    <li style="margin-bottom: 10px;"><i class="fas fa-check-circle" style="color: var(--accent-purple); margin-right: 10px;"></i> Detecção de Pose em tempo real</li>
+                    <li style="margin-bottom: 10px;"><i class="fas fa-check-circle" style="color: var(--accent-purple); margin-right: 10px;"></i> Validação anti-fraude de exercícios</li>
+                    <li><i class="fas fa-check-circle" style="color: var(--accent-purple); margin-right: 10px;"></i> Feedback visual instantâneo</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="download" style="padding: 100px 0; text-align: center;">
+        <div class="container reveal">
+            <h2 style="font-size: 3rem; margin-bottom: 20px;">Pronto para evoluir?</h2>
+            <p style="color: var(--text-sec); margin-bottom: 40px;">Junte-se a milhares de atletas que já estão usando a IA a seu favor.</p>
+            <a href="#" class="btn btn-primary" style="padding: 15px 40px; font-size: 1.2rem;">BAIXAR TECHNOBOLT GRÁTIS</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-content">
+            <div style="max-width: 300px;">
+                <div class="logo" style="margin-bottom: 20px;">
+                    <i class="fas fa-bolt"></i> TechnoBolt
+                </div>
+                <p style="color: var(--text-sec); font-size: 0.9rem;">
+                    A revolução do fitness através da inteligência artificial. Treine melhor, coma melhor, viva melhor.
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="https://docs.google.com/document/d/YOUR_PRIVACY_POLICY_LINK" target="_blank">Política de Privacidade</a></li>
+                    <li><a href="#">Termos de Uso</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>Contato</h4>
+                <ul>
+                    <li><a href="mailto:technobolt@gmail.com">technobolt@gmail.com</a></li>
+                    <li><a href="#">Suporte Técnico</a></li>
+                </ul>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 40px; color: #444; font-size: 0.8rem;">
+            &copy; 2026 TechnoBolt Gym. Todos os direitos reservados.
+        </div>
+    </footer>
+
+    <script>
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', function() {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Scroll Reveal Animation
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        // Trigger once on load
+        reveal();
+    </script>
+</body>
+</html>
