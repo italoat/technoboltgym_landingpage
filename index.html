@@ -12,486 +12,125 @@
             --bg-color: #000000;
             --card-bg: #1A1A1A;
             --card-glass: rgba(30, 30, 30, 0.6);
-            --primary: #3B82F6; /* Azul App */
+            --primary: #3B82F6;
             --primary-dark: #1E3A8A;
-            --accent-purple: #A855F7; /* Roxo Vision */
-            --accent-green: #22C55E; /* Verde Dieta */
-            --accent-orange: #F97316; /* Laranja Run */
+            --accent-purple: #A855F7;
+            --accent-green: #22C55E;
+            --accent-orange: #F97316;
             --text-main: #FFFFFF;
             --text-sec: #9CA3AF;
             --gradient-main: linear-gradient(135deg, #0072FF 0%, #00C6FF 100%);
             --gradient-text: linear-gradient(90deg, #3B82F6, #A855F7);
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Inter', sans-serif;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background-color: var(--bg-color); color: var(--text-main); overflow-x: hidden; }
 
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            overflow-x: hidden;
-        }
+        /* UTILITÁRIOS */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .glass { background: var(--card-glass); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 20px; }
+        
+        .btn { display: inline-flex; align-items: center; padding: 12px 30px; border-radius: 30px; font-weight: 700; text-decoration: none; transition: all 0.3s ease; cursor: pointer; border: none; font-size: 1rem; }
+        .btn-primary { background: var(--gradient-main); color: white; box-shadow: 0 4px 15px rgba(0, 114, 255, 0.4); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0, 114, 255, 0.6); }
+        .btn-outline { background: transparent; border: 2px solid var(--primary); color: white; }
+        .btn-outline:hover { background: var(--primary); }
 
-        /* --- UTILITÁRIOS --- */
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
+        /* NAVBAR */
+        nav { position: fixed; width: 100%; top: 0; z-index: 1000; padding: 20px 0; transition: 0.3s; }
+        nav.scrolled { background: rgba(0, 0, 0, 0.9); backdrop-filter: blur(10px); padding: 15px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .nav-content { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5rem; font-weight: 800; display: flex; align-items: center; gap: 10px; }
+        .logo i { color: #FFD700; }
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a { color: var(--text-sec); text-decoration: none; font-weight: 500; transition: 0.3s; }
+        .nav-links a:hover { color: var(--primary); }
 
-        .glass {
-            background: var(--card-glass);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 20px;
-        }
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            padding: 12px 30px;
-            border-radius: 30px;
-            font-weight: 700;
-            text-decoration: none;
-            transition: all 0.3s ease;
-            cursor: pointer;
-            border: none;
-        }
-
-        .btn-primary {
-            background: var(--gradient-main);
-            color: white;
-            box-shadow: 0 4px 15px rgba(0, 114, 255, 0.4);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(0, 114, 255, 0.6);
-        }
-
-        .btn-outline {
-            background: transparent;
-            border: 2px solid var(--primary);
-            color: white;
-        }
-
-        .btn-outline:hover {
-            background: var(--primary);
-        }
-
-        /* --- NAVBAR --- */
-        nav {
-            position: fixed;
-            width: 100%;
-            top: 0;
-            z-index: 1000;
-            padding: 20px 0;
-            transition: 0.3s;
-        }
-
-        nav.scrolled {
-            background: rgba(0, 0, 0, 0.9);
-            backdrop-filter: blur(10px);
-            padding: 15px 0;
-            border-bottom: 1px solid rgba(255,255,255,0.05);
-        }
-
-        .nav-content {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-size: 1.5rem;
-            font-weight: 800;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .logo i {
-            color: #FFD700; /* Bolt yellow */
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 30px;
-        }
-
-        .nav-links a {
-            color: var(--text-sec);
-            text-decoration: none;
-            font-weight: 500;
-            transition: 0.3s;
-        }
-
-        .nav-links a:hover {
-            color: var(--primary);
-        }
-
-        /* --- HERO SECTION --- */
-        .hero {
-            min-height: 100vh; /* Ajuste para telas menores */
-            padding-top: 120px; /* Espaço para navbar */
-            padding-bottom: 50px;
-            display: flex;
-            align-items: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        /* Efeito de fundo (Glow) */
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: -20%;
-            right: -10%;
-            width: 600px;
-            height: 600px;
-            background: radial-gradient(circle, rgba(59,130,246,0.2) 0%, rgba(0,0,0,0) 70%);
-            z-index: -1;
-        }
-
-        .hero-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            align-items: center;
-            gap: 50px;
-        }
-
-        .hero-text h1 {
-            font-size: 3.5rem;
-            line-height: 1.1;
-            margin-bottom: 20px;
-        }
-
-        .gradient-text {
-            background: var(--gradient-text);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .hero-text p {
-            color: var(--text-sec);
-            font-size: 1.1rem;
-            margin-bottom: 40px;
-            max-width: 500px;
-        }
-
-        .hero-image {
-            position: relative;
-            display: flex;
-            justify-content: center;
-        }
-
-        .phone-mockup {
-            width: 320px; /* Um pouco mais largo para caber o conteúdo */
-            height: 640px;
-            background: #000;
-            border-radius: 40px;
-            border: 8px solid #333;
-            box-shadow: 0 0 50px rgba(59, 130, 246, 0.3);
-            position: relative;
-            overflow: hidden;
-            animation: float 6s ease-in-out infinite;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        /* Simulação da tela do app - ATUALIZADO */
-        .screen-content {
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(180deg, #111 0%, #000 100%);
-            display: flex;
-            flex-direction: column;
-            /* Removemos o align-items center para o conteúdo fluir naturalmente */
-            padding: 30px 20px;
-            position: relative;
-        }
-
-        /* Estilos internos do mockup */
-        .mockup-greeting {
-            margin-bottom: 25px;
-        }
+        /* HERO */
+        .hero { min-height: 100vh; padding-top: 120px; padding-bottom: 50px; display: flex; align-items: center; position: relative; overflow: hidden; }
+        .hero::before { content: ''; position: absolute; top: -20%; right: -10%; width: 600px; height: 600px; background: radial-gradient(circle, rgba(59,130,246,0.2) 0%, rgba(0,0,0,0) 70%); z-index: -1; }
+        .hero-content { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 50px; }
+        .hero-text h1 { font-size: 3.5rem; line-height: 1.1; margin-bottom: 20px; }
+        .gradient-text { background: var(--gradient-text); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero-text p { color: var(--text-sec); font-size: 1.1rem; margin-bottom: 40px; max-width: 500px; }
+        .hero-image { position: relative; display: flex; justify-content: center; }
+        
+        /* PHONE MOCKUP */
+        .phone-mockup { width: 320px; height: 640px; background: #000; border-radius: 40px; border: 8px solid #333; box-shadow: 0 0 50px rgba(59, 130, 246, 0.3); position: relative; overflow: hidden; animation: float 6s ease-in-out infinite; display: flex; align-items: center; justify-content: center; }
+        .screen-content { width: 100%; height: 100%; background: linear-gradient(180deg, #111 0%, #000 100%); display: flex; flex-direction: column; padding: 30px 20px; position: relative; }
+        .mockup-greeting { margin-bottom: 25px; }
         .mockup-greeting small { color: var(--text-sec); display: block; }
         .mockup-greeting h4 { color: white; font-size: 1.2rem; display: flex; align-items: center; gap: 8px; }
-
-        .mockup-card-tech {
-            background: rgba(30,30,30,0.8);
-            backdrop-filter: blur(10px);
-            border-radius: 16px;
-            padding: 15px;
-            margin-bottom: 15px;
-            border: 1px solid rgba(255,255,255,0.08);
-        }
-        
+        .mockup-card-tech { background: rgba(30,30,30,0.8); backdrop-filter: blur(10px); border-radius: 16px; padding: 15px; margin-bottom: 15px; border: 1px solid rgba(255,255,255,0.08); }
         .card-vision { border-left: 3px solid var(--accent-purple); }
         .card-diet { border-left: 3px solid var(--accent-green); }
         .card-train { border-left: 3px solid var(--primary); }
-
-        .tech-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 10px;
-            font-size: 0.85rem;
-            font-weight: 600;
-        }
+        .tech-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 0.85rem; font-weight: 600; }
         .tech-body { display: flex; align-items: center; gap: 12px; }
         .tech-icon-large { font-size: 1.8rem; opacity: 0.8; }
         .tech-data h5 { color: white; font-size: 0.95rem; margin-bottom: 3px; }
         .tech-data p { color: var(--text-sec); font-size: 0.8rem; }
-        
-        .ai-tag {
-            background: linear-gradient(90deg, var(--primary), var(--accent-purple));
-            color: white; padding: 2px 8px; border-radius: 10px; font-size: 0.7rem; font-weight: bold;
-        }
+        .ai-tag { background: linear-gradient(90deg, var(--primary), var(--accent-purple)); color: white; padding: 2px 8px; border-radius: 10px; font-size: 0.7rem; font-weight: bold; }
+        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-20px); } 100% { transform: translateY(0px); } }
 
-        @keyframes float {
-            0% { transform: translateY(0px); }
-            50% { transform: translateY(-20px); }
-            100% { transform: translateY(0px); }
-        }
-
-        /* --- FEATURES SECTION --- */
-        .features {
-            padding: 100px 0;
-        }
-
-        .section-header {
-            text-align: center;
-            margin-bottom: 60px;
-        }
-
-        .section-header h2 {
-            font-size: 2.5rem;
-            margin-bottom: 15px;
-        }
-
-        .section-header span {
-            color: var(--primary);
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            font-size: 0.9rem;
-        }
-
-        .grid-features {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-        }
-
-        .feature-card {
-            padding: 30px;
-            transition: 0.3s;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .feature-card:hover {
-            transform: translateY(-10px);
-            border-color: var(--primary);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-        }
-
-        .feature-icon {
-            width: 60px;
-            height: 60px;
-            border-radius: 15px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 24px;
-            margin-bottom: 20px;
-        }
-
+        /* FEATURES */
+        .features { padding: 100px 0; }
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-header h2 { font-size: 2.5rem; margin-bottom: 15px; }
+        .section-header span { color: var(--primary); font-weight: 600; text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem; }
+        .grid-features { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .feature-card { padding: 30px; transition: 0.3s; position: relative; overflow: hidden; }
+        .feature-card:hover { transform: translateY(-10px); border-color: var(--primary); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .feature-icon { width: 60px; height: 60px; border-radius: 15px; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 20px; }
         .icon-ai { background: rgba(59, 130, 246, 0.2); color: var(--primary); }
         .icon-vision { background: rgba(168, 85, 247, 0.2); color: var(--accent-purple); }
         .icon-run { background: rgba(249, 115, 22, 0.2); color: var(--accent-orange); }
         .icon-social { background: rgba(34, 197, 94, 0.2); color: var(--accent-green); }
         .icon-zumba { background: rgba(236, 72, 153, 0.2); color: #ec4899; }
+        .feature-card h3 { margin-bottom: 10px; font-size: 1.3rem; }
+        .feature-card p { color: var(--text-sec); font-size: 0.95rem; line-height: 1.6; }
 
-        .feature-card h3 {
-            margin-bottom: 10px;
-            font-size: 1.3rem;
-        }
+        /* FEEDBACK SECTION (NOVO) */
+        .feedback-section { padding: 80px 0; background: linear-gradient(180deg, #000 0%, #0D0D0D 50%, #000 100%); }
+        .feedback-container { display: flex; flex-direction: column; align-items: center; max-width: 600px; margin: 0 auto; }
+        .feedback-form { width: 100%; display: flex; flex-direction: column; gap: 20px; padding: 40px; }
+        .form-group input, .form-group textarea { width: 100%; background: #111; border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 15px; color: white; font-size: 1rem; outline: none; transition: 0.3s; }
+        .form-group input:focus, .form-group textarea:focus { border-color: var(--primary); box-shadow: 0 0 10px rgba(59, 130, 246, 0.2); }
+        .form-group textarea { height: 120px; resize: none; }
+        .feedback-success { display: none; text-align: center; color: var(--accent-green); font-weight: bold; margin-top: 15px; }
 
-        .feature-card p {
-            color: var(--text-sec);
-            font-size: 0.95rem;
-            line-height: 1.6;
-        }
+        /* VISION SECTION */
+        .vision-section { padding: 80px 0; }
+        .vision-container { display: flex; align-items: center; gap: 50px; }
+        .vision-text { flex: 1; }
+        .vision-visual { flex: 1; height: 400px; background: #111; border-radius: 20px; border: 1px solid var(--accent-purple); box-shadow: 0 0 30px rgba(168, 85, 247, 0.15); display: flex; align-items: center; justify-content: center; position: relative; }
+        .skeleton-body { font-size: 150px; color: rgba(255,255,255,0.1); }
+        .skeleton-dots { position: absolute; width: 10px; height: 10px; background: var(--accent-purple); border-radius: 50%; box-shadow: 0 0 10px var(--accent-purple); }
 
-        /* --- VISION AI HIGHLIGHT --- */
-        .vision-section {
-            padding: 80px 0;
-            background: linear-gradient(180deg, #000 0%, #0D0D0D 50%, #000 100%);
-        }
-
-        .vision-container {
-            display: flex;
-            align-items: center;
-            gap: 50px;
-        }
-
-        .vision-text {
-            flex: 1;
-        }
-
-        .vision-visual {
-            flex: 1;
-            height: 400px;
-            background: #111;
-            border-radius: 20px;
-            border: 1px solid var(--accent-purple);
-            box-shadow: 0 0 30px rgba(168, 85, 247, 0.15);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-        }
-
-        .skeleton-body {
-            font-size: 150px;
-            color: rgba(255,255,255,0.1);
-        }
-
-        .skeleton-dots {
-            position: absolute;
-            width: 10px;
-            height: 10px;
-            background: var(--accent-purple);
-            border-radius: 50%;
-            box-shadow: 0 0 10px var(--accent-purple);
-        }
-
-        /* --- SOCIAL PROOF --- */
-        .social-proof {
-            padding: 80px 0;
-            text-align: center;
-        }
-
-        .stat-grid {
-            display: flex;
-            justify-content: center;
-            gap: 60px;
-            margin-top: 40px;
-        }
-
-        .stat-item h3 {
-            font-size: 2.5rem;
-            color: var(--primary);
-            margin-bottom: 5px;
-        }
-
-        .stat-item p {
-            color: var(--text-sec);
-        }
-
-        /* --- FOOTER --- */
-        footer {
-            border-top: 1px solid rgba(255,255,255,0.05);
-            padding: 50px 0;
-            margin-top: 50px;
-        }
-
-        .footer-content {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-        }
-
-        .footer-links h4 {
-            margin-bottom: 20px;
-            color: white;
-        }
-
-        .footer-links ul {
-            list-style: none;
-        }
-
-        .footer-links li {
-            margin-bottom: 10px;
-        }
-
-        .footer-links a {
-            color: var(--text-sec);
-            text-decoration: none;
-            font-size: 0.9rem;
-        }
-
-        .footer-links a:hover {
-            color: var(--primary);
-        }
+        /* FOOTER */
+        footer { border-top: 1px solid rgba(255,255,255,0.05); padding: 50px 0; margin-top: 50px; }
+        .footer-content { display: flex; justify-content: space-between; align-items: flex-start; }
+        .footer-links h4 { margin-bottom: 20px; color: white; }
+        .footer-links ul { list-style: none; }
+        .footer-links li { margin-bottom: 10px; }
+        .footer-links a { color: var(--text-sec); text-decoration: none; font-size: 0.9rem; }
+        .footer-links a:hover { color: var(--primary); }
 
         /* Responsividade */
         @media (max-width: 968px) {
-             .hero {
-                height: auto;
-                padding-top: 140px;
-            }
-            .hero-content, .vision-container {
-                grid-template-columns: 1fr;
-                flex-direction: column;
-                text-align: center;
-            }
-
-            .hero-image, .vision-visual {
-                order: -1;
-                margin-bottom: 40px;
-            }
-            
-            /* Ajuste do mockup no mobile para não ficar gigante */
-            .phone-mockup {
-                width: 280px;
-                height: 560px;
-            }
-             .screen-content {
-                padding: 25px 15px;
-            }
-
-            .hero-text h1 {
-                font-size: 2.5rem;
-            }
-             .hero-text p {
-                margin: 0 auto 40px auto;
-            }
-
-            .stat-grid {
-                flex-direction: column;
-                gap: 30px;
-            }
-
-            .footer-content {
-                flex-direction: column;
-                gap: 40px;
-            }
-            
-            .nav-links {
-                display: none; /* Simplificação para mobile */
-            }
+             .hero { height: auto; padding-top: 140px; }
+            .hero-content, .vision-container { grid-template-columns: 1fr; flex-direction: column; text-align: center; }
+            .hero-image, .vision-visual { order: -1; margin-bottom: 40px; }
+            .phone-mockup { width: 280px; height: 560px; }
+             .screen-content { padding: 25px 15px; }
+            .hero-text h1 { font-size: 2.5rem; }
+             .hero-text p { margin: 0 auto 40px auto; }
+            .footer-content { flex-direction: column; gap: 40px; }
+            .nav-links { display: none; }
         }
 
-        /* Animação de Scroll */
-        .reveal {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.8s ease;
-        }
-
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
     </style>
 </head>
 <body>
@@ -504,7 +143,7 @@
             <div class="nav-links">
                 <a href="#features">Funcionalidades</a>
                 <a href="#vision">Vision AI</a>
-                <a href="#social">Comunidade</a>
+                <a href="#feedback">Contato</a>
                 <a href="#download" class="btn btn-primary" style="padding: 8px 20px; font-size: 0.9rem;">Baixar App</a>
             </div>
         </div>
@@ -533,7 +172,6 @@
                             <small>Bem-vindo ao seu protocolo único,</small>
                             <h4>Carlos Silva <i class="fas fa-check-circle" style="color: var(--primary); font-size: 1rem;"></i></h4>
                         </div>
-
                         <div class="mockup-card-tech card-vision">
                              <div class="tech-header" style="color: var(--accent-purple);">
                                 <span><i class="fas fa-eye"></i> Vision AI Scan</span>
@@ -547,8 +185,7 @@
                                  </div>
                              </div>
                         </div>
-
-                        <div class="mockup-card-tech card-diet">
+                         <div class="mockup-card-tech card-diet">
                             <div class="tech-header" style="color: var(--accent-green);">
                                 <span><i class="fas fa-apple-whole"></i> Nutrição Personalizada</span>
                             </div>
@@ -565,7 +202,6 @@
                                 </div>
                             </div>
                         </div>
-
                          <div class="mockup-card-tech card-train">
                             <div class="tech-header" style="color: var(--primary);">
                                 <span><i class="fas fa-dumbbell"></i> Treino Dinâmico</span>
@@ -578,7 +214,6 @@
                                 </div>
                             </div>
                         </div>
-
                         <div style="position: absolute; bottom: 25px; right: 20px; width: 55px; height: 55px; background: var(--gradient-main); border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 25px var(--primary-dark); border: 2px solid rgba(255,255,255,0.2);">
                             <i class="fas fa-wand-magic-sparkles" style="color: white; font-size: 1.2rem;"></i>
                         </div>
@@ -595,52 +230,34 @@
                 <h2>Tudo o que você precisa</h2>
                 <p style="color: var(--text-sec);">Um ecossistema completo para sua evolução.</p>
             </div>
-
             <div class="grid-features">
                 <div class="glass feature-card reveal">
-                    <div class="feature-icon icon-ai">
-                        <i class="fas fa-brain"></i>
-                    </div>
+                    <div class="feature-icon icon-ai"><i class="fas fa-brain"></i></div>
                     <h3>IA Generativa</h3>
                     <p>Converse com nosso Chatbot e receba protocolos de treino e dieta 100% personalizados baseados no seu perfil biométrico.</p>
                 </div>
-
                 <div class="glass feature-card reveal">
-                    <div class="feature-icon icon-vision">
-                        <i class="fas fa-eye"></i>
-                    </div>
+                    <div class="feature-icon icon-vision"><i class="fas fa-eye"></i></div>
                     <h3>Vision AI</h3>
                     <p>Aponte a câmera e deixe a IA analisar sua postura, contar repetições e validar se você está realmente na academia.</p>
                 </div>
-
                 <div class="glass feature-card reveal">
-                    <div class="feature-icon icon-social">
-                        <i class="fas fa-trophy"></i>
-                    </div>
+                    <div class="feature-icon icon-social"><i class="fas fa-trophy"></i></div>
                     <h3>Conquista & Ranking</h3>
                     <p>Valide check-ins diários com fotos analisadas por IA, suba no ranking global e compita com a elite.</p>
                 </div>
-
                 <div class="glass feature-card reveal">
-                    <div class="feature-icon icon-run">
-                        <i class="fas fa-person-running"></i>
-                    </div>
+                    <div class="feature-icon icon-run"><i class="fas fa-person-running"></i></div>
                     <h3>Modo Run</h3>
                     <p>Monitoramento preciso de passos e corridas com integração de GPS e permissões nativas de atividade física.</p>
                 </div>
-
                 <div class="glass feature-card reveal">
-                    <div class="feature-icon icon-zumba">
-                        <i class="fas fa-music"></i>
-                    </div>
+                    <div class="feature-icon icon-zumba"><i class="fas fa-music"></i></div>
                     <h3>Aulas de Zumba</h3>
                     <p>Dance e queime calorias com vídeos interativos onde a IA pontua seus movimentos em tempo real.</p>
                 </div>
-
                  <div class="glass feature-card reveal">
-                    <div class="feature-icon icon-social" style="background: rgba(255,255,255,0.1); color: white;">
-                        <i class="fas fa-users"></i>
-                    </div>
+                    <div class="feature-icon icon-social" style="background: rgba(255,255,255,0.1); color: white;"><i class="fas fa-users"></i></div>
                     <h3>Comunidade VIP</h3>
                     <p>Compartilhe suas conquistas no feed social, comente e interaja com outros atletas focados.</p>
                 </div>
@@ -673,6 +290,34 @@
         </div>
     </section>
 
+    <section id="feedback" class="feedback-section">
+        <div class="container feedback-container reveal">
+            <div class="section-header">
+                <span>Fale Conosco</span>
+                <h2>Feedback & Suporte</h2>
+                <p style="color: var(--text-sec);">Tem alguma dúvida ou sugestão? Envie para nós.</p>
+            </div>
+            
+            <form name="submit-to-google-sheet" class="glass feedback-form">
+                <div class="form-group">
+                    <input type="text" name="Nome" placeholder="Seu Nome" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" name="Email" placeholder="Seu E-mail" required>
+                </div>
+                <div class="form-group">
+                    <textarea name="Mensagem" placeholder="Como podemos ajudar?" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
+                    Enviar Mensagem <i class="fas fa-paper-plane" style="margin-left: 10px;"></i>
+                </button>
+                <div id="success-msg" class="feedback-success">
+                    <i class="fas fa-check-circle"></i> Mensagem enviada com sucesso!
+                </div>
+            </form>
+        </div>
+    </section>
+
     <section id="download" style="padding: 100px 0; text-align: center;">
         <div class="container reveal">
             <h2 style="font-size: 3rem; margin-bottom: 20px;">Pronto para evoluir?</h2>
@@ -691,15 +336,13 @@
                     A revolução do fitness através da inteligência artificial. Treine melhor, coma melhor, viva melhor.
                 </p>
             </div>
-
             <div class="footer-links">
                 <h4>Legal</h4>
                 <ul>
-                    <li><a href="#" target="_blank">Política de Privacidade</a></li>
+                    <li><a href="https://docs.google.com/document/d/1Xy..." target="_blank">Política de Privacidade</a></li>
                     <li><a href="#">Termos de Uso</a></li>
                 </ul>
             </div>
-
             <div class="footer-links">
                 <h4>Contato</h4>
                 <ul>
@@ -714,31 +357,53 @@
     </footer>
 
     <script>
-        // Navbar Scroll Effect
+        // Navbar Scroll
         window.addEventListener('scroll', function() {
             const nav = document.getElementById('navbar');
-            if (window.scrollY > 50) {
-                nav.classList.add('scrolled');
-            } else {
-                nav.classList.remove('scrolled');
-            }
+            if (window.scrollY > 50) nav.classList.add('scrolled');
+            else nav.classList.remove('scrolled');
         });
 
-        // Scroll Reveal Animation
+        // Scroll Reveal
         function reveal() {
             var reveals = document.querySelectorAll(".reveal");
             for (var i = 0; i < reveals.length; i++) {
                 var windowHeight = window.innerHeight;
                 var elementTop = reveals[i].getBoundingClientRect().top;
                 var elementVisible = 150;
-                if (elementTop < windowHeight - elementVisible) {
-                    reveals[i].classList.add("active");
-                }
+                if (elementTop < windowHeight - elementVisible) reveals[i].classList.add("active");
             }
         }
         window.addEventListener("scroll", reveal);
-        // Trigger once on load
         reveal();
+
+        // --- INTEGRAÇÃO COM GOOGLE SHEETS ---
+        // 1. Substitua a URL abaixo pela URL do seu Web App (Apps Script)
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbywISnDTmJNEBNDtaxSwYBRyxQL_OMGUjEE3Pq8XX38GAsEaHEACUMlKe0wPf1Yhm9S/exec'; 
+        
+        const form = document.forms['submit-to-google-sheet'];
+        const successMsg = document.getElementById('success-msg');
+
+        form.addEventListener('submit', e => {
+            e.preventDefault();
+            const btn = form.querySelector('button');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = 'Enviando...';
+            btn.style.opacity = 0.7;
+
+            fetch(scriptURL, { method: 'POST', body: new FormData(form)})
+                .then(response => {
+                    successMsg.style.display = 'block';
+                    form.reset();
+                    btn.innerHTML = originalText;
+                    btn.style.opacity = 1;
+                    setTimeout(() => { successMsg.style.display = 'none'; }, 5000);
+                })
+                .catch(error => {
+                    console.error('Error!', error.message);
+                    btn.innerHTML = 'Erro ao enviar';
+                });
+        });
     </script>
 </body>
 </html>
