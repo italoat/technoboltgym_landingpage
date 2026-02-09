@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TechnoBolt Gym | A Elite da IA Fitness</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
     
     <style>
         :root {
@@ -137,7 +137,9 @@
 
         /* --- HERO SECTION --- */
         .hero {
-            height: 100vh;
+            min-height: 100vh; /* Ajuste para telas menores */
+            padding-top: 120px; /* Espaço para navbar */
+            padding-bottom: 50px;
             display: flex;
             align-items: center;
             position: relative;
@@ -189,8 +191,8 @@
         }
 
         .phone-mockup {
-            width: 300px;
-            height: 600px;
+            width: 320px; /* Um pouco mais largo para caber o conteúdo */
+            height: 640px;
             background: #000;
             border-radius: 40px;
             border: 8px solid #333;
@@ -203,32 +205,54 @@
             justify-content: center;
         }
 
-        /* Simulação da tela do app */
+        /* Simulação da tela do app - ATUALIZADO */
         .screen-content {
             width: 100%;
             height: 100%;
             background: linear-gradient(180deg, #111 0%, #000 100%);
             display: flex;
             flex-direction: column;
-            align-items: center;
-            padding-top: 40px;
+            /* Removemos o align-items center para o conteúdo fluir naturalmente */
+            padding: 30px 20px;
+            position: relative;
         }
 
-        .mockup-header {
-            width: 90%;
-            height: 100px;
-            background: rgba(255,255,255,0.05);
-            border-radius: 20px;
+        /* Estilos internos do mockup */
+        .mockup-greeting {
+            margin-bottom: 25px;
+        }
+        .mockup-greeting small { color: var(--text-sec); display: block; }
+        .mockup-greeting h4 { color: white; font-size: 1.2rem; display: flex; align-items: center; gap: 8px; }
+
+        .mockup-card-tech {
+            background: rgba(30,30,30,0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 15px;
             margin-bottom: 15px;
+            border: 1px solid rgba(255,255,255,0.08);
         }
         
-        .mockup-card {
-            width: 90%;
-            height: 160px;
-            background: linear-gradient(135deg, rgba(59,130,246,0.1), rgba(168,85,247,0.1));
-            border: 1px solid rgba(59,130,246,0.3);
-            border-radius: 20px;
-            margin-bottom: 15px;
+        .card-vision { border-left: 3px solid var(--accent-purple); }
+        .card-diet { border-left: 3px solid var(--accent-green); }
+        .card-train { border-left: 3px solid var(--primary); }
+
+        .tech-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .tech-body { display: flex; align-items: center; gap: 12px; }
+        .tech-icon-large { font-size: 1.8rem; opacity: 0.8; }
+        .tech-data h5 { color: white; font-size: 0.95rem; margin-bottom: 3px; }
+        .tech-data p { color: var(--text-sec); font-size: 0.8rem; }
+        
+        .ai-tag {
+            background: linear-gradient(90deg, var(--primary), var(--accent-purple));
+            color: white; padding: 2px 8px; border-radius: 10px; font-size: 0.7rem; font-weight: bold;
         }
 
         @keyframes float {
@@ -410,7 +434,11 @@
         }
 
         /* Responsividade */
-        @media (max-width: 768px) {
+        @media (max-width: 968px) {
+             .hero {
+                height: auto;
+                padding-top: 140px;
+            }
             .hero-content, .vision-container {
                 grid-template-columns: 1fr;
                 flex-direction: column;
@@ -419,11 +447,23 @@
 
             .hero-image, .vision-visual {
                 order: -1;
-                margin-bottom: 30px;
+                margin-bottom: 40px;
+            }
+            
+            /* Ajuste do mockup no mobile para não ficar gigante */
+            .phone-mockup {
+                width: 280px;
+                height: 560px;
+            }
+             .screen-content {
+                padding: 25px 15px;
             }
 
             .hero-text h1 {
                 font-size: 2.5rem;
+            }
+             .hero-text p {
+                margin: 0 auto 40px auto;
             }
 
             .stat-grid {
@@ -474,22 +514,73 @@
         <div class="container hero-content">
             <div class="hero-text">
                 <div class="reveal active">
-                    <h1>A Elite da IA<br><span class="gradient-text">Aplicada ao Corpo</span></h1>
-                    <p>Esqueça fichas genéricas. Tenha treinos, dietas e correções de movimento em tempo real gerados por Inteligência Artificial Generativa. Bem-vindo ao futuro do fitness.</p>
-                    <div style="display: flex; gap: 15px; flex-wrap: wrap; justify-content: center;">
+                    <h1>A Elite da IA<br><span class="gradient-text">Exclusiva para Você</span></h1>
+                    <p>Seu corpo é único. Seu plano também deveria ser. Tenha treinos, dietas e análises corporais gerados em tempo real por IA, adaptados 100% à sua biometria e objetivos.</p>
+                    <div style="display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; margin-bottom: 30px;">
                         <a href="#" class="btn btn-primary"><i class="fab fa-google-play" style="margin-right: 8px;"></i> Google Play</a>
+                        <a href="#" class="btn btn-outline"><i class="fab fa-apple" style="margin-right: 8px;"></i> App Store</a>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 10px; font-size: 0.9rem; color: var(--text-sec);">
+                        <i class="fas fa-shield-alt" style="color: var(--primary);"></i> Dados criptografados e privados.
                     </div>
                 </div>
             </div>
+            
             <div class="hero-image reveal active">
                 <div class="phone-mockup">
                     <div class="screen-content">
-                        <div style="color:white; font-size: 14px; margin-bottom: 20px; font-weight: bold;">TechnoBolt AI</div>
-                        <div class="mockup-header"></div>
-                        <div class="mockup-card"></div>
-                        <div class="mockup-card" style="height: 100px; background: rgba(255,255,255,0.05); border:none;"></div>
-                        <div style="position: absolute; bottom: 30px; width: 60px; height: 60px; background: var(--gradient-main); border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 20px var(--primary);">
-                            <i class="fas fa-wand-magic-sparkles" style="color: white;"></i>
+                        <div class="mockup-greeting">
+                            <small>Bem-vindo ao seu protocolo único,</small>
+                            <h4>Carlos Silva <i class="fas fa-check-circle" style="color: var(--primary); font-size: 1rem;"></i></h4>
+                        </div>
+
+                        <div class="mockup-card-tech card-vision">
+                             <div class="tech-header" style="color: var(--accent-purple);">
+                                <span><i class="fas fa-eye"></i> Vision AI Scan</span>
+                                <span style="font-weight: normal; opacity: 0.7;">Hoje, 08:30</span>
+                             </div>
+                             <div class="tech-body">
+                                 <i class="fas fa-child-reaching tech-icon-large" style="color: var(--accent-purple);"></i>
+                                 <div class="tech-data">
+                                     <h5>Análise Biométrica Recente</h5>
+                                     <p>Simetria: 94% • Postura: Corrigida <span class="ai-tag">IA</span></p>
+                                 </div>
+                             </div>
+                        </div>
+
+                        <div class="mockup-card-tech card-diet">
+                            <div class="tech-header" style="color: var(--accent-green);">
+                                <span><i class="fas fa-apple-whole"></i> Nutrição Personalizada</span>
+                            </div>
+                            <div class="tech-body" style="align-items: flex-start;">
+                                <i class="fas fa-pills tech-icon-large" style="color: var(--accent-green); margin-top: 5px;"></i>
+                                <div class="tech-data" style="flex: 1;">
+                                    <h5>Protocolo de Hoje (Ciclo 3)</h5>
+                                    <div style="display: flex; gap: 4px; margin: 8px 0; height: 6px; width: 100%;">
+                                        <div style="background: var(--accent-green); flex: 2; border-radius: 3px;"></div>
+                                        <div style="background: var(--primary); flex: 1.5; border-radius: 3px;"></div>
+                                        <div style="background: var(--accent-orange); flex: 1; border-radius: 3px;"></div>
+                                    </div>
+                                    <p>Próx: Pós-treino + Creatina (5g) <span class="ai-tag">IA</span></p>
+                                </div>
+                            </div>
+                        </div>
+
+                         <div class="mockup-card-tech card-train">
+                            <div class="tech-header" style="color: var(--primary);">
+                                <span><i class="fas fa-dumbbell"></i> Treino Dinâmico</span>
+                            </div>
+                            <div class="tech-body">
+                                <i class="fas fa-robot tech-icon-large" style="color: var(--primary);"></i>
+                                <div class="tech-data">
+                                    <h5>Foco: Peitoral Superior (IA)</h5>
+                                    <p><i class="fas fa-arrow-up" style="color: var(--accent-green);"></i> IA aumentou carga do Supino Inclinado para 34kg hoje.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="position: absolute; bottom: 25px; right: 20px; width: 55px; height: 55px; background: var(--gradient-main); border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 25px var(--primary-dark); border: 2px solid rgba(255,255,255,0.2);">
+                            <i class="fas fa-wand-magic-sparkles" style="color: white; font-size: 1.2rem;"></i>
                         </div>
                     </div>
                 </div>
@@ -604,7 +695,7 @@
             <div class="footer-links">
                 <h4>Legal</h4>
                 <ul>
-                    <li><a href="https://docs.google.com/document/d/YOUR_PRIVACY_POLICY_LINK" target="_blank">Política de Privacidade</a></li>
+                    <li><a href="#" target="_blank">Política de Privacidade</a></li>
                     <li><a href="#">Termos de Uso</a></li>
                 </ul>
             </div>
